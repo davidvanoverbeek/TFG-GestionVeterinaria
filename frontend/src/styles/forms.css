@@ -1,0 +1,86 @@
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form__campo {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.form__campo input,
+.form__campo select {
+  font: inherit;
+  font-weight: 400;
+  padding: 0.7rem 0.8rem;
+  border: 1.5px solid #8a9490;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--texto);
+}
+
+.form__campo input::placeholder {
+  color: #7a8480;
+}
+
+.form__error {
+  color: var(--error);
+  margin: 0;
+  font-weight: 600;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.7rem 1.1rem;
+  border-radius: 6px;
+  border: 2px solid var(--verde);
+  background: var(--verde);
+  color: #fff;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn:hover {
+  background: var(--verde-oscuro);
+  border-color: var(--verde-oscuro);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn--secundario {
+  background: #fff;
+  color: var(--verde);
+}
+
+.btn--secundario:hover {
+  background: var(--verde-claro);
+  color: var(--verde-oscuro);
+}
+
+.btn--peligro {
+  background: #fff;
+  color: var(--error);
+  border-color: var(--error);
+}
+
+.btn--peligro:hover {
+  background: #fbeceb;
+  border-color: var(--error);
+}
+
+.btn--bloque {
+  width: 100%;
+}
+
+.btn--sm {
+  padding: 0.45rem 0.8rem;
+  font-size: 0.95rem;
+}

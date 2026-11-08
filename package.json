@@ -1,13 +1,14 @@
 {
   "name": "gestion-mascotas",
   "version": "0.0.1",
-  "description": "Aplicación web para gestionar mascotas: control de vacunas, tratamientos\r médicos o alimentarios especiales y calendario de eventos con CRUD completo.\r Proyecto intermodular de 2º DAW.",
+  "private": true,
+  "description": "Aplicación web para gestionar mascotas: control de vacunas, tratamientos médicos o alimentarios especiales y calendario de eventos con CRUD completo. Proyecto intermodular de 2º DAW.",
   "workspaces": [
     "backend",
     "frontend"
   ],
   "scripts": {
-    "dev": "concurrently -n backend,frontend -c blue,green \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "dev": "concurrently -k -n backend,frontend -c blue,green \"npm run dev -w backend\" \"npm run dev -w frontend\"",
     "dev:backend": "npm run dev -w backend",
     "dev:frontend": "npm run dev -w frontend",
     "build": "npm run build -w frontend",
@@ -18,10 +19,8 @@
     "type": "git",
     "url": "git+https://github.com/davidvanoverbeek/TFG-GestionVeterinaria.git"
   },
-  "keywords": [],
   "author": "David Antonio van Overbeek Crusells (https://davidvanoverbeek.netlify.app/)",
   "license": "ISC",
-  "type": "commonjs",
   "bugs": {
     "url": "https://github.com/davidvanoverbeek/TFG-GestionVeterinaria/issues"
   },

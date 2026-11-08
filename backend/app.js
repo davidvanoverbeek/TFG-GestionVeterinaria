@@ -23,7 +23,7 @@ app.get('/', (req, res) => {
 });
 
 app.use((req, res) => {
-    res.statusCode(404).json({ error: 'Ruta no encontrada' });
+    res.status(404).json({ error: 'Ruta no encontrada' });
 });
 
 app.use((err, req, res, next) => {
