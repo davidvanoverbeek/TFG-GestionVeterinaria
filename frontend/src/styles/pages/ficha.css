@@ -1,0 +1,263 @@
+.ficha__migas {
+  display: none;
+  margin-bottom: 1rem;
+  color: var(--texto-suave);
+}
+
+.ficha__migas a {
+  font-weight: 700;
+}
+
+.ficha__rejilla {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.ficha__datos {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: var(--sombra);
+}
+
+.ficha__avatar {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 0.75rem;
+  border-radius: 50%;
+  background: var(--verde-claro);
+  color: var(--verde-oscuro);
+  display: grid;
+  place-items: center;
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+
+.ficha__nombre {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.ficha__lista {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1rem;
+  margin: 0 0 1.25rem;
+}
+
+.ficha__lista dt {
+  color: var(--texto-suave);
+  font-weight: 700;
+}
+
+.ficha__lista dd {
+  margin: 0;
+}
+
+.ficha__acciones {
+  display: grid;
+  gap: 0.6rem;
+}
+
+/* ---------- Pestañas ---------- */
+.pestanas {
+  display: flex;
+  border-bottom: 2px solid var(--borde);
+  margin-bottom: 1rem;
+}
+
+.pestanas__tab {
+  flex: 1;
+  background: none;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  margin-bottom: -2px;
+  padding: 0.7rem 1rem;
+  font: inherit;
+  font-size: 1.1rem;
+  color: var(--texto-suave);
+  cursor: pointer;
+}
+
+.pestanas__tab[aria-selected='true'] {
+  color: var(--verde);
+  font-weight: 700;
+  border-bottom-color: var(--verde);
+}
+
+.ficha__barra {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.ficha__barra .btn {
+  width: 100%;
+}
+
+.ficha__form {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.ficha__form-acciones {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* ---------- Tabla (móvil: tarjetas) ---------- */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla thead {
+  position: absolute;
+  left: -9999px;
+}
+
+.tabla tr {
+  display: block;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.tabla th[scope='row'] {
+  display: block;
+  text-align: left;
+  font-size: 1.15rem;
+  margin-bottom: 0.25rem;
+}
+
+.tabla td {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.1rem 0;
+  color: var(--texto-suave);
+}
+
+.tabla td[data-label]::before {
+  content: attr(data-label) ':';
+}
+
+.tabla__acciones {
+  justify-content: flex-end;
+  gap: 1rem !important;
+  margin-top: 0.4rem;
+}
+
+.enlace {
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--verde);
+  cursor: pointer;
+}
+
+.enlace--peligro {
+  color: var(--error);
+}
+
+.form__campo textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 0.7rem 0.8rem;
+  border: 1.5px solid #8a9490;
+  border-radius: 6px;
+  resize: vertical;
+}
+
+.insignia {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  background: #e6e9e8;
+  color: var(--texto-suave);
+}
+
+.insignia--activa {
+  background: var(--verde-claro);
+  color: var(--verde-oscuro);
+}
+
+.tabla__sub {
+  display: block;
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+/* ---------- Escritorio ---------- */
+@media (min-width: 768px) {
+  .ficha__migas {
+    display: block;
+  }
+
+  .ficha__rejilla {
+    grid-template-columns: 300px 1fr;
+    align-items: start;
+    gap: 2rem;
+  }
+
+  .pestanas__tab {
+    flex: none;
+  }
+
+  .ficha__barra .btn {
+    width: auto;
+  }
+
+  .tabla thead {
+    position: static;
+  }
+
+  .tabla tr {
+    display: table-row;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .tabla {
+    background: var(--superficie);
+  }
+
+  .tabla th,
+  .tabla td {
+    display: table-cell;
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--borde);
+    color: var(--texto);
+  }
+
+  .tabla thead th {
+    background: var(--verde-claro);
+  }
+
+  .tabla td[data-label]::before {
+    content: none;
+  }
+
+  .tabla__acciones {
+    display: table-cell !important;
+    white-space: nowrap;
+  }
+
+  .tabla__acciones .enlace + .enlace {
+    margin-left: 1rem;
+  }
+}
