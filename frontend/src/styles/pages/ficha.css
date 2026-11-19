@@ -107,6 +107,10 @@
 
 .ficha__form-acciones {
   display: flex;
+<<<<<<< HEAD
+=======
+  flex-wrap: wrap;
+>>>>>>> bf4d116 (feat: calendario)
   gap: 0.5rem;
 }
 
@@ -148,6 +152,15 @@
   content: attr(data-label) ':';
 }
 
+<<<<<<< HEAD
+=======
+.tabla__sub {
+  display: block;
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+>>>>>>> bf4d116 (feat: calendario)
 .tabla__acciones {
   justify-content: flex-end;
   gap: 1rem !important;
@@ -168,6 +181,7 @@
   color: var(--error);
 }
 
+<<<<<<< HEAD
 .form__campo textarea {
   font: inherit;
   font-weight: 400;
@@ -177,6 +191,8 @@
   resize: vertical;
 }
 
+=======
+>>>>>>> bf4d116 (feat: calendario)
 .insignia {
   display: inline-block;
   padding: 0.1rem 0.6rem;
@@ -192,12 +208,15 @@
   color: var(--verde-oscuro);
 }
 
+<<<<<<< HEAD
 .tabla__sub {
   display: block;
   font-weight: 400;
   color: var(--texto-suave);
 }
 
+=======
+>>>>>>> bf4d116 (feat: calendario)
 /* ---------- Escritorio ---------- */
 @media (min-width: 768px) {
   .ficha__migas {
@@ -218,6 +237,13 @@
     width: auto;
   }
 
+<<<<<<< HEAD
+=======
+  .tabla {
+    background: var(--superficie);
+  }
+
+>>>>>>> bf4d116 (feat: calendario)
   .tabla thead {
     position: static;
   }
@@ -231,10 +257,13 @@
     margin: 0;
   }
 
+<<<<<<< HEAD
   .tabla {
     background: var(--superficie);
   }
 
+=======
+>>>>>>> bf4d116 (feat: calendario)
   .tabla th,
   .tabla td {
     display: table-cell;
@@ -248,6 +277,14 @@
     background: var(--verde-claro);
   }
 
+<<<<<<< HEAD
+=======
+  .tabla th[scope='row'] {
+    font-size: 1rem;
+    margin: 0;
+  }
+
+>>>>>>> bf4d116 (feat: calendario)
   .tabla td[data-label]::before {
     content: none;
   }

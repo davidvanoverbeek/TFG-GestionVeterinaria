@@ -30,14 +30,23 @@ export default function Login() {
       <div className="auth__tarjeta">
         <h1 className="auth__titulo">Iniciar sesión</h1>
 
+<<<<<<< HEAD
         <form className="form" onSubmit={enviar}>
+=======
+        <form className="form" onSubmit={handleSubmit}>
+>>>>>>> bf4d116 (feat: calendario)
           <label className="form__campo">
             Correo electrónico
             <input
               type="email"
+<<<<<<< HEAD
               name="email"
               placeholder="nombre@correo.com"
               autoComplete="email"
+=======
+              autoComplete="email"
+              placeholder="nombre@correo.com"
+>>>>>>> bf4d116 (feat: calendario)
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -48,7 +57,10 @@ export default function Login() {
             Contraseña
             <input
               type="password"
+<<<<<<< HEAD
               name="password"
+=======
+>>>>>>> bf4d116 (feat: calendario)
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -58,8 +70,13 @@ export default function Login() {
 
           {error && <p role="alert" className="form__error">{error}</p>}
 
+<<<<<<< HEAD
           <button type="submit" className="btn btn--bloque" disabled={cargando}>
             {cargando ? 'Entrando…' : 'Entrar'}
+=======
+          <button type="submit" className="btn btn--bloque" disabled={enviando}>
+            {enviando ? 'Entrando…' : 'Entrar'}
+>>>>>>> bf4d116 (feat: calendario)
           </button>
         </form>
 

@@ -1,6 +1,15 @@
+<<<<<<< HEAD
+=======
+
+>>>>>>> bf4d116 (feat: calendario)
 @import './base.css';
 @import './layout.css';
 @import './forms.css';
 @import './pages/auth.css';
 @import './pages/mascotas.css';
+<<<<<<< HEAD
 @import './pages/ficha.css'
+=======
+@import './pages/ficha.css';
+@import './pages/calendario.css';
+>>>>>>> bf4d116 (feat: calendario)

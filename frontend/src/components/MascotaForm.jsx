@@ -1,4 +1,5 @@
 import { useState } from 'react'
+<<<<<<< HEAD
 
 const VACIO = { nombre: '', especie: '', raza: '', fechaNacimiento: '' }
 
@@ -14,6 +15,18 @@ function aFormulario(m) {
 
 export default function MascotaForm({ inicial, onGuardar, onCancelar, guardando, error }) {
   const [datos, setDatos] = useState(aFormulario(inicial))
+=======
+import { paraInput } from '../utils/fechas'
+
+export default function MascotaForm({ inicial, onGuardar, onCancelar, guardando, error }) {
+  const [datos, setDatos] = useState({
+    nombre: inicial?.nombre ?? '',
+    especie: inicial?.especie ?? '',
+    raza: inicial?.raza ?? '',
+    fechaNacimiento: paraInput(inicial?.fechaNacimiento),
+    peso: inicial?.peso ?? '',
+  })
+>>>>>>> bf4d116 (feat: calendario)
 
   function cambiar(e) {
     setDatos((d) => ({ ...d, [e.target.name]: e.target.value }))
@@ -21,9 +34,16 @@ export default function MascotaForm({ inicial, onGuardar, onCancelar, guardando,
 
   function enviar(e) {
     e.preventDefault()
+<<<<<<< HEAD
     const payload = { ...datos }
     if (!payload.fechaNacimiento) delete payload.fechaNacimiento
     if (!payload.raza) delete payload.raza
+=======
+    const payload = { nombre: datos.nombre, especie: datos.especie }
+    if (datos.raza) payload.raza = datos.raza
+    if (datos.fechaNacimiento) payload.fechaNacimiento = datos.fechaNacimiento
+    if (datos.peso !== '') payload.peso = Number(datos.peso)
+>>>>>>> bf4d116 (feat: calendario)
     onGuardar(payload)
   }
 
@@ -59,6 +79,21 @@ export default function MascotaForm({ inicial, onGuardar, onCancelar, guardando,
         />
       </label>
 
+<<<<<<< HEAD
+=======
+      <label className="form__campo">
+        Peso en kg (opcional)
+        <input
+          type="number"
+          name="peso"
+          min="0"
+          step="0.1"
+          value={datos.peso}
+          onChange={cambiar}
+        />
+      </label>
+
+>>>>>>> bf4d116 (feat: calendario)
       {error && <p role="alert" className="form__error">{error}</p>}
 
       <div className="mascota-form__acciones">

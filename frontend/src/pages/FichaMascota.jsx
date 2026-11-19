@@ -21,7 +21,10 @@ export default function FichaMascota() {
   const [guardando, setGuardando] = useState(false)
   const [errorForm, setErrorForm] = useState('')
 
+<<<<<<< HEAD
     
+=======
+>>>>>>> bf4d116 (feat: calendario)
   useEffect(() => {
     let activo = true
 

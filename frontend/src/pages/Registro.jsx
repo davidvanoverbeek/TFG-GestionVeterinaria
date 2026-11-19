@@ -39,88 +39,70 @@ export default function Registro() {
 
   return (
     <section className="auth">
-      <h1 className="auth__titulo">Crear cuenta</h1>
+      <div className="auth__tarjeta">
+        <h1 className="auth__titulo">Crear cuenta</h1>
 
-      <form className="auth__form" onSubmit={handleSubmit}>
-        <div className="campo">
-          <label className="campo__etiqueta" htmlFor="nombre">
+        <form className="form" onSubmit={handleSubmit}>
+          <label className="form__campo">
             Nombre
+            <input
+              type="text"
+              autoComplete="name"
+              value={nombre}
+              onChange={(e) => setNombre(e.target.value)}
+              required
+            />
           </label>
-          <input
-            className="campo__input"
-            id="nombre"
-            type="text"
-            autoComplete="name"
-            value={nombre}
-            onChange={(e) => setNombre(e.target.value)}
-            required
-          />
-        </div>
 
-        <div className="campo">
-          <label className="campo__etiqueta" htmlFor="email">
+          <label className="form__campo">
             Correo electrónico
+            <input
+              type="email"
+              autoComplete="email"
+              placeholder="nombre@correo.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
           </label>
-          <input
-            className="campo__input"
-            id="email"
-            type="email"
-            autoComplete="email"
-            placeholder="nombre@correo.com"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-        </div>
 
-        <div className="campo">
-          <label className="campo__etiqueta" htmlFor="password">
+          <label className="form__campo">
             Contraseña
+            <input
+              type="password"
+              autoComplete="new-password"
+              aria-describedby="ayuda-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+            <small className="form__ayuda" id="ayuda-password">
+              Mínimo 6 caracteres
+            </small>
           </label>
-          <input
-            className="campo__input"
-            id="password"
-            type="password"
-            autoComplete="new-password"
-            aria-describedby="ayuda-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-          <small className="campo__ayuda" id="ayuda-password">
-            Mínimo 6 caracteres
-          </small>
-        </div>
 
-        <div className="campo">
-          <label className="campo__etiqueta" htmlFor="confirmar">
+          <label className="form__campo">
             Repetir contraseña
+            <input
+              type="password"
+              autoComplete="new-password"
+              value={confirmar}
+              onChange={(e) => setConfirmar(e.target.value)}
+              required
+            />
           </label>
-          <input
-            className="campo__input"
-            id="confirmar"
-            type="password"
-            autoComplete="new-password"
-            value={confirmar}
-            onChange={(e) => setConfirmar(e.target.value)}
-            required
-          />
-        </div>
 
-        {error && (
-          <p className="mensaje mensaje--error" role="alert">
-            {error}
-          </p>
-        )}
+          {error && <p role="alert" className="form__error">{error}</p>}
 
-        <button className="btn btn--primario btn--bloque" disabled={enviando}>
-          {enviando ? 'Creando cuenta…' : 'Crear cuenta'}
-        </button>
-      </form>
+          <button type="submit" className="btn btn--bloque" disabled={enviando}>
+            {enviando ? 'Creando cuenta…' : 'Crear cuenta'}
+          </button>
+        </form>
 
-      <p className="auth__pie">
-        ¿Ya tienes cuenta? <Link to="/login">Inicia sesión</Link>
-      </p>
+        <p className="auth__pie">
+          ¿Ya tienes cuenta? <Link to="/login">Inicia sesión</Link>
+        </p>
+      </div>
     </section>
   )
 }

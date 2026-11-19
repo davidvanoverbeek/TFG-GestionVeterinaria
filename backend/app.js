@@ -27,8 +27,11 @@ app.use((req, res) => {
 });
 
 app.use((err, req, res, next) => {
+    if (err.type === 'entity.parse.failed') {
+        return res.status(400).json({ error: 'JSON inválido' });
+    }
     console.error(err.stack);
-    res.status(500).json({ error: 'error interno del servidor' });
+    res.status(500).json({ error: 'Error interno del servidor' });
 });
 
 module.exports = app;

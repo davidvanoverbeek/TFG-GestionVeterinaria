@@ -1,6 +1,3 @@
-const { mongo } = require("mongoose");
-const { required } = require("nodemon/lib/config");
-
 const mongoose = require('mongoose');
 
 const tratamientoSchema = new mongoose.Schema({

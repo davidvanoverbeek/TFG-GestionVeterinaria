@@ -63,7 +63,8 @@
   gap: 0.5rem;
 }
 
-/* Formulario de alta/edición */
+/* Formulario de alta/edición de mascota */
+
 .mascota-form {
   background: var(--superficie);
   border: 1px solid var(--borde);
@@ -81,6 +82,27 @@
 .mascota-form__acciones {
   display: flex;
   gap: 0.5rem;
+}
+
+.tarjeta__evento {
+  border-top: 1px solid var(--borde);
+  padding-top: 0.75rem;
+}
+
+.tarjeta__evento-etiqueta {
+  margin: 0 0 0.25rem;
+  color: var(--texto-suave);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.tarjeta__evento-titulo {
+  margin: 0;
+}
+
+.tarjeta__evento-fecha {
+  margin: 0;
+  font-weight: 700;
 }
 
 @media (min-width: 768px) {

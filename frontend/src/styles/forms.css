@@ -3,6 +3,14 @@
   gap: 1rem;
 }
 
+<<<<<<< HEAD
+=======
+.form__titulo {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+>>>>>>> bf4d116 (feat: calendario)
 .form__campo {
   display: grid;
   gap: 0.35rem;
@@ -10,7 +18,12 @@
 }
 
 .form__campo input,
+<<<<<<< HEAD
 .form__campo select {
+=======
+.form__campo select,
+.form__campo textarea {
+>>>>>>> bf4d116 (feat: calendario)
   font: inherit;
   font-weight: 400;
   padding: 0.7rem 0.8rem;
@@ -20,10 +33,26 @@
   color: var(--texto);
 }
 
+<<<<<<< HEAD
+=======
+.form__campo textarea {
+  resize: vertical;
+}
+
+>>>>>>> bf4d116 (feat: calendario)
 .form__campo input::placeholder {
   color: #7a8480;
 }
 
+<<<<<<< HEAD
+=======
+.form__ayuda {
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+>>>>>>> bf4d116 (feat: calendario)
 .form__error {
   color: var(--error);
   margin: 0;

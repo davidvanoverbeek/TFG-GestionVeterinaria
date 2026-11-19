@@ -1,10 +1,16 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { request } from '../api/client'
+<<<<<<< HEAD
+=======
+import { eventosApi, lista } from '../api/endpoints'
+import { fechaCorta } from '../utils/fechas'
+>>>>>>> bf4d116 (feat: calendario)
 import MascotaForm from '../components/MascotaForm'
 
 export default function Mascotas() {
   const [mascotas, setMascotas] = useState([])
+  const [proximos, setProximos] = useState({}) // { [mascotaId]: evento }
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState('')
 
@@ -15,13 +21,22 @@ export default function Mascotas() {
 
   useEffect(() => {
     let activo = true
-    request('/mascotas')
-      .then((datos) => {
+
+    Promise.all([request('/mascotas'), eventosApi.proximos().catch(() => [])])
+      .then(([m, e]) => {
         if (!activo) return
-        setMascotas(Array.isArray(datos) ? datos : datos.mascotas ?? [])
+        setMascotas(lista(m, 'mascotas'))
+
+        // El backend los devuelve ordenados por fecha: el primero de cada mascota es el próximo
+        const mapa = {}
+        for (const ev of lista(e, 'eventos')) {
+          if (!mapa[ev.mascota]) mapa[ev.mascota] = ev
+        }
+        setProximos(mapa)
       })
-      .catch((e) => activo && setError(e.message || 'No se pudieron cargar las mascotas'))
+      .catch((err) => activo && setError(err.message || 'No se pudieron cargar las mascotas'))
       .finally(() => activo && setCargando(false))
+
     return () => {
       activo = false
     }
@@ -38,15 +53,23 @@ export default function Mascotas() {
     try {
       if (editando === 'nueva') {
         const creada = await request('/mascotas', { method: 'POST', body: payload })
+<<<<<<< HEAD
         const mascota = creada.mascota ?? creada
         setMascotas((lista) => [...lista, mascota])
+=======
+        setMascotas((l) => [...l, creada.mascota ?? creada])
+>>>>>>> bf4d116 (feat: calendario)
       } else {
         const actual = await request(`/mascotas/${editando._id}`, {
           method: 'PUT',
           body: payload,
         })
         const mascota = actual.mascota ?? actual
+<<<<<<< HEAD
         setMascotas((lista) => lista.map((m) => (m._id === mascota._id ? mascota : m)))
+=======
+        setMascotas((l) => l.map((m) => (m._id === mascota._id ? mascota : m)))
+>>>>>>> bf4d116 (feat: calendario)
       }
       setEditando(null)
     } catch (e) {
@@ -63,7 +86,11 @@ export default function Mascotas() {
     if (!ok) return
     try {
       await request(`/mascotas/${m._id}`, { method: 'DELETE' })
+<<<<<<< HEAD
       setMascotas((lista) => lista.filter((x) => x._id !== m._id))
+=======
+      setMascotas((l) => l.filter((x) => x._id !== m._id))
+>>>>>>> bf4d116 (feat: calendario)
     } catch (e) {
       setError(e.message || 'No se pudo eliminar')
     }
@@ -99,6 +126,7 @@ export default function Mascotas() {
         <p>Todavía no tienes mascotas registradas.</p>
       ) : (
         <ul className="mascotas__lista">
+<<<<<<< HEAD
           {mascotas.map((m) => (
             <li key={m._id} className="tarjeta">
               <div className="tarjeta__cabecera">
@@ -136,6 +164,60 @@ export default function Mascotas() {
               </div>
             </li>
           ))}
+=======
+          {mascotas.map((m) => {
+            const proximo = proximos[m._id]
+            return (
+              <li key={m._id} className="tarjeta">
+                <div className="tarjeta__cabecera">
+                  <div className="tarjeta__avatar" aria-hidden="true">
+                    {m.nombre?.charAt(0).toUpperCase()}
+                  </div>
+                  <div>
+                    <h2 className="tarjeta__titulo">{m.nombre}</h2>
+                    <p className="tarjeta__dato">
+                      {[m.especie, m.raza].filter(Boolean).join(' · ')}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="tarjeta__evento">
+                  <p className="tarjeta__evento-etiqueta">Próximo evento</p>
+                  {proximo ? (
+                    <>
+                      <p className="tarjeta__evento-titulo">{proximo.titulo}</p>
+                      <p className="tarjeta__evento-fecha">{fechaCorta(proximo.fecha)}</p>
+                    </>
+                  ) : (
+                    <p className="tarjeta__dato">Sin eventos pendientes</p>
+                  )}
+                </div>
+
+                <div className="tarjeta__acciones">
+                  <Link to={`/mascotas/${m._id}`} className="btn btn--sm">
+                    Ver ficha
+                  </Link>
+                  <button
+                    type="button"
+                    className="btn btn--sm btn--secundario"
+                    onClick={() => abrir(m)}
+                    aria-label={`Editar ${m.nombre}`}
+                  >
+                    Editar
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn--sm btn--peligro"
+                    onClick={() => borrar(m)}
+                    aria-label={`Eliminar ${m.nombre}`}
+                  >
+                    Eliminar
+                  </button>
+                </div>
+              </li>
+            )
+          })}
+>>>>>>> bf4d116 (feat: calendario)
         </ul>
       )}
     </section>
