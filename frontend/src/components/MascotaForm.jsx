@@ -1,21 +1,4 @@
 import { useState } from 'react'
-<<<<<<< HEAD
-
-const VACIO = { nombre: '', especie: '', raza: '', fechaNacimiento: '' }
-
-function aFormulario(m) {
-  if (!m) return VACIO
-  return {
-    nombre: m.nombre ?? '',
-    especie: m.especie ?? '',
-    raza: m.raza ?? '',
-    fechaNacimiento: m.fechaNacimiento ? m.fechaNacimiento.slice(0, 10) : '',
-  }
-}
-
-export default function MascotaForm({ inicial, onGuardar, onCancelar, guardando, error }) {
-  const [datos, setDatos] = useState(aFormulario(inicial))
-=======
 import { paraInput } from '../utils/fechas'
 
 export default function MascotaForm({ inicial, onGuardar, onCancelar, guardando, error }) {
@@ -26,7 +9,6 @@ export default function MascotaForm({ inicial, onGuardar, onCancelar, guardando,
     fechaNacimiento: paraInput(inicial?.fechaNacimiento),
     peso: inicial?.peso ?? '',
   })
->>>>>>> bf4d116 (feat: calendario)
 
   function cambiar(e) {
     setDatos((d) => ({ ...d, [e.target.name]: e.target.value }))
@@ -34,16 +16,10 @@ export default function MascotaForm({ inicial, onGuardar, onCancelar, guardando,
 
   function enviar(e) {
     e.preventDefault()
-<<<<<<< HEAD
-    const payload = { ...datos }
-    if (!payload.fechaNacimiento) delete payload.fechaNacimiento
-    if (!payload.raza) delete payload.raza
-=======
     const payload = { nombre: datos.nombre, especie: datos.especie }
     if (datos.raza) payload.raza = datos.raza
     if (datos.fechaNacimiento) payload.fechaNacimiento = datos.fechaNacimiento
     if (datos.peso !== '') payload.peso = Number(datos.peso)
->>>>>>> bf4d116 (feat: calendario)
     onGuardar(payload)
   }
 
@@ -79,8 +55,6 @@ export default function MascotaForm({ inicial, onGuardar, onCancelar, guardando,
         />
       </label>
 
-<<<<<<< HEAD
-=======
       <label className="form__campo">
         Peso en kg (opcional)
         <input
@@ -93,7 +67,6 @@ export default function MascotaForm({ inicial, onGuardar, onCancelar, guardando,
         />
       </label>
 
->>>>>>> bf4d116 (feat: calendario)
       {error && <p role="alert" className="form__error">{error}</p>}
 
       <div className="mascota-form__acciones">

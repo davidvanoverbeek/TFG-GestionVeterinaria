@@ -1,9 +1,8 @@
+
 @import './base.css';
 @import './layout.css';
 @import './forms.css';
 @import './pages/auth.css';
 @import './pages/mascotas.css';
 @import './pages/ficha.css';
-@import './pages/ficha.css';
 @import './pages/calendario.css';
-
